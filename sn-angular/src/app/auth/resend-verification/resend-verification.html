@@ -1,0 +1,23 @@
+@if (status() === 'sent') {
+  <p class="success">
+    If this email is registered and not verified yet, we have sent a new confirmation link.
+  </p>
+} @else {
+  <form (ngSubmit)="send()" novalidate>
+    <div class="field">
+      <label for="resend-email">Email</label>
+      <input id="resend-email" [formControl]="email" type="email" autocomplete="email" />
+      @if (email.touched && email.invalid) {
+        <small class="error">Enter a valid email</small>
+      }
+    </div>
+
+    @if (status() === 'failed') {
+      <p class="error">Could not send the email. Please try again later.</p>
+    }
+
+    <button type="submit" [disabled]="status() === 'sending'">
+      {{ status() === 'sending' ? 'Sending...' : 'Resend confirmation email' }}
+    </button>
+  </form>
+}

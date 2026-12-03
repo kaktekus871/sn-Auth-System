@@ -1,0 +1,24 @@
+<div class="card">
+  @switch (status()) {
+    @case ('loading') {
+      <p>Verifying your email...</p>
+    }
+
+    @case ('success') {
+      <h2>Email confirmed</h2>
+      <p class="success">Your account is now active.</p>
+      <a routerLink="/login">Log in</a>
+    }
+
+    @case ('failed') {
+      <h2>Something went wrong</h2>
+      <p>Could not reach the server. Please open the link from the email again later.</p>
+    }
+
+    @case ('invalid') {
+      <h2>Invalid link</h2>
+      <p>The link has expired or has already been used. Enter your email to get a new one.</p>
+      <app-resend-verification />
+    }
+  }
+</div>

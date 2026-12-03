@@ -1,0 +1,38 @@
+<div class="card">
+  <h2>Log in</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="login">Username or email</label>
+      <input id="login" formControlName="login" autocomplete="username" />
+      @if (form.controls.login.touched && form.controls.login.invalid) {
+        <small class="error">This field is required</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" formControlName="password" type="password" autocomplete="current-password" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="error">Password is required</small>
+      }
+    </div>
+
+    @if (error(); as msg) {
+      <p class="error">{{ msg }}</p>
+    }
+
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Logging in...' : 'Log in' }}
+    </button>
+  </form>
+
+  @if (unverifiedEmailHint() !== null) {
+    <div class="notice">
+      <p>Your email is not verified yet. Open the link from the confirmation email or request a new one.</p>
+      <app-resend-verification [initialEmail]="unverifiedEmailHint() ?? ''" />
+    </div>
+  }
+
+  <p class="muted">Don't have an account? <a routerLink="/register">Sign up</a></p>
+</div>

@@ -1,0 +1,68 @@
+<div class="card">
+  @if (registeredEmail(); as email) {
+    <h2>Check your inbox</h2>
+    <p>
+      We have sent a confirmation link to <b>{{ email }}</b>.
+      Open it to activate your account.
+    </p>
+    <p class="muted">Already confirmed? <a routerLink="/login">Log in</a></p>
+  } @else {
+    <h2>Sign up</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" formControlName="username" autocomplete="username" />
+        @if (form.controls.username.touched && form.controls.username.errors; as e) {
+          <small class="error">
+            @if (e['required']) { Username is required }
+            @else if (e['minlength'] || e['maxlength']) { 3 to 32 characters }
+            @else if (e['pattern']) { Only Latin letters, digits and underscore }
+            @else if (e['taken']) { This username is already taken }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" formControlName="email" type="email" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.errors; as e) {
+          <small class="error">
+            @if (e['required']) { Email is required }
+            @else if (e['taken']) { This email is already registered }
+            @else { Enter a valid email }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" formControlName="password" type="password" autocomplete="new-password" />
+        @if (form.controls.password.touched && form.controls.password.errors; as e) {
+          <small class="error">
+            @if (e['required']) { Password is required }
+            @else { 8 to 128 characters }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" formControlName="confirmPassword" type="password" autocomplete="new-password" />
+        @if (form.controls.confirmPassword.touched && form.hasError('passwordsMismatch')) {
+          <small class="error">Passwords do not match</small>
+        }
+      </div>
+
+      @if (serverError(); as msg) {
+        <p class="error">{{ msg }}</p>
+      }
+
+      <button type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Creating account...' : 'Sign up' }}
+      </button>
+    </form>
+
+    <p class="muted">Already have an account? <a routerLink="/login">Log in</a></p>
+  }
+</div>
